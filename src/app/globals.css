@@ -1,0 +1,70 @@
+/* --------------------------------------------- */
+/* NECESARIO PARA USAR @apply en TAILWIND v4     */
+/* --------------------------------------------- */
+@reference "tailwindcss";
+
+/* --------------------------------------------- */
+/* TAILWIND LAYERS                               */
+/* --------------------------------------------- */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------------------- */
+/* PALETA TEMA BALÓN DE ORO                      */
+/* --------------------------------------------- */
+@layer base {
+  :root {
+    /* Fondo negro */
+    --background: 0 0% 5%;
+    --foreground: 0 0% 98%;
+
+    /* Tarjetas oscuras */
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
+
+    /* Bordes */
+    --border: 0 0% 25%;
+
+    /* Input */
+    --input: 0 0% 15%;
+
+    /* Color principal: DORADO */
+    --primary: 45 100% 50%;
+    --primary-foreground: 0 0% 10%;
+
+    /* Color secundario (negro suave) */
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 45 100% 50%;
+
+    /* Acentos */
+    --accent: 45 100% 50%;
+    --accent-foreground: 0 0% 10%;
+
+    /* Radio global */
+    --radius: 0.75rem;
+  }
+
+  /* Scroll padding global (debe estar fuera de :root) */
+  html {
+    scroll-padding-top: 80px;
+  }
+
+  /* Aplicar colores globales al body */
+  body {
+    @apply bg-[hsl(var(--background))] text-[hsl(var(--foreground))];
+  }
+}
+
+/* --------------------------------------------- */
+/* EJEMPLO DE CLASE PERSONALIZADA CON @apply      */
+/* --------------------------------------------- */
+.test-btn {
+  @apply 
+    bg-[hsl(var(--accent))]
+    hover:bg-[hsl(var(--primary))]
+    text-[hsl(var(--accent-foreground))]
+    px-6 py-3
+    rounded-xl
+    transition-all duration-300;
+}
